@@ -37,10 +37,6 @@ GFWLIST_DOMAIN = (
     "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Global/Global_Domain.list",
     "https://raw.githubusercontent.com/pexcn/gfwlist-extras/master/gfwlist-extras.txt",
 )
-GFWLIST2AGH_MODIFY = (
-    "https://raw.githubusercontent.com/hezhijie0327/GFWList2AGH/main/custom/rules.txt",
-)
-
 DOMAIN_REGEX = re.compile(
     r"^(([a-z])|([a-z]{2})|([a-z][0-9])|([0-9][a-z])|([a-z0-9][-\.a-z0-9]{1,61}[a-z0-9]))"
     r"\.([a-z]{2,13}|[a-z0-9-]{2,30}\.[a-z]{2,3})$"
@@ -94,7 +90,7 @@ def get_data():
     cnacc_domain = fetch(CNACC_DOMAIN)
     cnacc_trusted = fetch(CNACC_TRUSTED)
     gfwlist_domain = fetch(GFWLIST_DOMAIN)
-    modify = fetch(GFWLIST2AGH_MODIFY)
+    modify = (ROOT / "custom" / "rules.txt").read_bytes().decode("utf-8", errors="replace")
     # Mirror the sed/base64 preprocessing of the original pipeline
     cnacc_domain = re.sub(r"^\.", "", cnacc_domain, flags=re.MULTILINE)
     gfwlist_domain = re.sub(r"^\.", "", gfwlist_domain, flags=re.MULTILINE)
