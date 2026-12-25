@@ -20,7 +20,12 @@ jobs:
             - name: Step 2 - Build GFWList2AGH
               run: |
                   python3 build.py
-            - name: Step 3 - Release GFWList2AGH
+            - name: Step 3 - Warn about bare TLDs in full and lite lists
+              run: |
+                  awk '/^[A-Za-z0-9-]+$/ {
+                      printf "::warning file=%s,line=%d::Bare TLD in domain list: %s\n", FILENAME, FNR, $0
+                  }' dist/domain/{blacklist,whitelist}_{full,lite}.txt
+            - name: Step 4 - Release GFWList2AGH
               run: |
                   git config user.name "github-actions[bot]"
                   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

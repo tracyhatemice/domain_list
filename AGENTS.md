@@ -151,6 +151,7 @@ sort dist/domain/blacklist_full.txt | uniq -d   # no duplicates
 ## GitHub Actions Integration
 
 - Daily at 00:00 UTC plus `workflow_dispatch`; CI commits generated files to `main`
+- Before release, CI warns about bare TLDs in all four plain domain lists (full and lite) without blocking publication.
 
 ## Key Docs
 
