@@ -122,7 +122,7 @@ sort dist/domain/blacklist_full.txt | uniq -d   # no duplicates
 ## Architecture
 
 1. `get_data()` downloads five source groups in parallel; base64 GFWList sources are decoded tolerantly (valid prefix kept on malformed input, like `base64 -d`).
-2. `analyse_data()` builds checklists, applies addition/subtraction/exclusion/keyword rules, and derives full and lite (last-two-labels) lists.
+2. `analyse_data()` resolves source, trust and custom rules once per list. Full outputs contain all resolved domains; lite outputs compact those same sets independently.
 3. `generate_rules()` renders one (software, file, mode, dns) combination; `output_data()` clears `dist/` once per run, then calls it 32 times. Files are **appended** within a run — the combine files receive two blocks.
 
 ## Conventions
@@ -135,8 +135,7 @@ sort dist/domain/blacklist_full.txt | uniq -d   # no duplicates
 ### Gotchas
 - **Empty exclusion sets match everything**: with an empty set the original pattern becomes `(\.()$)|(^()$)|()` and GNU grep removes every line. `exclusion_pattern()` reproduces this; do not "fix" it. (BSD grep and ugrep behave differently here — CI uses GNU grep.)
 - The syntax examples in `custom/rules.txt` (e.g. `(***)example.org`) are **live rules**, not comments — only lines containing `#` are skipped. They keep the exclusion sets non-empty in practice.
-- `lite_cnacc_trust` is the trust list **filtered** by the lite regex, not the last-two-labels projection of it.
-- `lite_gfwlist_raw_new` subtracts the **full** trust list (`cnacc_trust`), not the lite one.
+- `lite_domains()` removes descendants only when a whole-label ancestor with at least two labels exists in the same resolved set. Never synthesize parents or use bare TLDs for coverage.
 - AdGuard Home file naming is crossed: `black`/`white` + `*_combine` write single-block combine files; `blackwhite` + full/lite appends to `whitelist_*`, `whiteblack` + full/lite appends to `blacklist_*`. The AGH body uses the CNACC list for "black" files and the GFWList for "white" files.
 - Lines are split on `\n` only: a trailing `\r` stays part of the line and fails the domain regex, exactly like grep sees it.
 - Custom rule markers: `@` add, `!` remove, `*` exclude, `%` China-only, `&` GFW-only (see `custom/rules.txt`).

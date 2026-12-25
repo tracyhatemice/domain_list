@@ -49,9 +49,9 @@ python3 build.py
 | 文件名 | 说明 |
 | ------ | ---- |
 | `blacklist_full.{txt/conf}` | 黑名单完整版（包含所有子域名，约 3.4 万个域名） |
-| `blacklist_lite.{txt/conf}` | 黑名单精简版（仅顶级域名） |
+| `blacklist_lite.{txt/conf}` | 黑名单精简版（去除已覆盖的子域名） |
 | `whitelist_full.{txt/conf}` | 白名单完整版（包含所有子域名，约 11.7 万个域名） |
-| `whitelist_lite.{txt/conf}` | 白名单精简版（仅顶级域名） |
+| `whitelist_lite.{txt/conf}` | 白名单精简版（去除已覆盖的子域名） |
 | `blacklist_*_combine.txt` | 单行合并格式（仅 AdGuard Home） |
 | `whitelist_*_combine.txt` | 单行合并格式（仅 AdGuard Home） |
 
@@ -59,8 +59,8 @@ python3 build.py
 
 - **黑名单（Blacklist）**：GFW 列表，包含被屏蔽或需要代理访问的域名
 - **白名单（Whitelist）**：中国域名列表，包含国内可直连的域名
-- **完整版（Full）**：包含所有子域名，匹配精确但体积较大
-- **精简版（Lite）**：仅包含顶级域名，覆盖范围广但可能误伤
+- **完整版（Full）**：保留过滤并应用信任列表和自定义规则后的所有域名，不从子域名推导父域名。
+- **精简版（Lite）**：应用自定义规则后，黑白名单分别按 DNSMasq 的子域名匹配方式去重，不补造父域名。例如，同一名单中已有 `sub.example.com` 时，移除 `a.sub.example.com`；单独的顶级域名 `com` 不会导致 `example.com` 被移除。
 
 ### AdGuard Home 配置
 

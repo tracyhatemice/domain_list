@@ -41,7 +41,6 @@ DOMAIN_REGEX = re.compile(
     r"^(([a-z])|([a-z]{2})|([a-z][0-9])|([0-9][a-z])|([a-z0-9][-\.a-z0-9]{1,61}[a-z0-9]))"
     r"\.([a-z]{2,13}|[a-z0-9-]{2,30}\.[a-z]{2,3})$"
 )
-LITE_DOMAIN_REGEX = re.compile(r"^([a-z]{2,13}|[a-z0-9-]{2,30}\.[a-z]{2,3})$")
 
 # Custom rule markers in custom/rules.txt: @ add, ! remove, * exclude,
 # % China list only, & GFW list only.
@@ -108,9 +107,14 @@ def domains(text, regex=DOMAIN_REGEX):
     return sorted({line for line in text.lower().split("\n") if regex.fullmatch(line)})
 
 
-# Last two labels of a domain (rev | cut -d "." -f 1,2 | rev)
-def lite(domain):
-    return ".".join(domain.split(".")[-2:])
+def lite_domains(domains: set[str]) -> list[str]:
+    result = []
+    for domain in sorted(domains):
+        labels = domain.split(".")
+        # Stop before the bare TLD: "com" must not suppress "example.com".
+        if not any(".".join(labels[i:]) in domains for i in range(1, len(labels) - 1)):
+            result.append(domain)
+    return result
 
 
 # Parse custom/rules.txt into rule sets
@@ -138,18 +142,9 @@ def exclusion_pattern(exclusion, keyword):
 # Analyse Data
 def analyse_data(cnacc_domain, cnacc_trusted, gfwlist_base64, gfwlist_domain, modify):
     rules = parse_modify(modify)
-    lite_rules = {
-        name: {domain for domain in rules[name] if LITE_DOMAIN_REGEX.fullmatch(domain)}
-        for name in ("cnacc_addition", "gfwlist_addition", "cnacc_exclusion", "gfwlist_exclusion",
-                     "cnacc_keyword", "gfwlist_keyword")
-    }
-
     cnacc_trust = domains(re.sub(r"/114\.114\.114\.114|server=/", "", cnacc_trusted))
-    lite_cnacc_trust = sorted(domain for domain in cnacc_trust if LITE_DOMAIN_REGEX.fullmatch(domain))
     cnacc_checklist = domains(re.sub(r"domain:|full:", "", cnacc_domain))
     gfwlist_checklist = domains(re.sub(r"domain:|full:|https?://", "", gfwlist_base64 + "\n" + gfwlist_domain).replace("|", ""))
-    lite_cnacc_checklist = sorted({lite(domain) for domain in cnacc_checklist})
-    lite_gfwlist_checklist = sorted({lite(domain) for domain in gfwlist_checklist})
 
     cnacc_set, gfwlist_set = set(cnacc_checklist), set(gfwlist_checklist)
     trust_set = set(cnacc_trust)
@@ -158,31 +153,13 @@ def analyse_data(cnacc_domain, cnacc_trusted, gfwlist_base64, gfwlist_domain, mo
         domain for domain in cnacc_set - gfwlist_set
         if not exclusion_pattern(rules["cnacc_exclusion"], rules["cnacc_keyword"]).search(domain)
     }
-    lite_gfwlist_raw = set(lite_gfwlist_checklist) - set(lite_cnacc_checklist)
-    lite_cnacc_raw = {
-        domain for domain in set(lite_cnacc_checklist) - set(lite_gfwlist_checklist)
-        if not exclusion_pattern(lite_rules["cnacc_exclusion"], lite_rules["cnacc_keyword"]).search(domain)
-    }
     gfwlist_raw_new = {
         domain for domain in gfwlist_raw - trust_set
         if not exclusion_pattern(rules["gfwlist_exclusion"], rules["gfwlist_keyword"]).search(domain)
     }
-    lite_gfwlist_raw_new = {
-        domain for domain in lite_gfwlist_raw - trust_set
-        if not exclusion_pattern(lite_rules["gfwlist_exclusion"], lite_rules["gfwlist_keyword"]).search(domain)
-    }
-
-    cnacc_added = (cnacc_raw | lite_cnacc_raw | rules["cnacc_addition"] | lite_rules["cnacc_addition"]
-                   | trust_set | set(lite_cnacc_trust))
-    gfwlist_added = gfwlist_raw_new | lite_gfwlist_raw_new | rules["gfwlist_addition"] | lite_rules["gfwlist_addition"]
-    lite_cnacc_added = lite_cnacc_raw | lite_rules["cnacc_addition"] | set(lite_cnacc_trust)
-    lite_gfwlist_added = lite_gfwlist_raw_new | lite_rules["gfwlist_addition"]
-
-    cnacc_data = sorted((cnacc_added | lite_cnacc_added) - rules["cnacc_subtraction"])
-    gfwlist_data = sorted((gfwlist_added | lite_gfwlist_added) - rules["gfwlist_subtraction"])
-    lite_cnacc_data = sorted(lite_cnacc_added - rules["cnacc_subtraction"])
-    lite_gfwlist_data = sorted(lite_gfwlist_added - rules["gfwlist_subtraction"])
-    return cnacc_data, gfwlist_data, lite_cnacc_data, lite_gfwlist_data
+    cnacc = (cnacc_raw | rules["cnacc_addition"] | trust_set) - rules["cnacc_subtraction"]
+    gfwlist = (gfwlist_raw_new | rules["gfwlist_addition"]) - rules["gfwlist_subtraction"]
+    return sorted(cnacc), sorted(gfwlist), lite_domains(cnacc), lite_domains(gfwlist)
 
 
 # DNS upstreams per software (commented-out alternatives kept for reference)

@@ -3883,7 +3883,6 @@
 3gmimo.com
 3gogogo.com
 3gpk.net
-3gppnetwork.org
 3gqqw.com
 3gsou.com
 3gu.com
@@ -8687,7 +8686,6 @@ acewill.net
 acfechina.org
 acflow.com
 acftu.org
-acfun.cn
 acfun.com
 acfun.net
 acfun.tv
@@ -8821,7 +8819,6 @@ adbxb.com
 adcdn.com
 adcdownload.apple.com
 adcdownload.apple.com.akadns.net
-adchina.com
 adcomeon.com
 adcotechina.com
 addaad.com
@@ -10027,11 +10024,8 @@ ak47ids.com
 aka700.com
 aka700.net
 aka815.net
-akadns99.net
 akaifa.com
 akailibrary.com
-akamai.com
-akamaihd.ne
 akashadata.com
 akashic.cc
 akashop1.akamai.com
@@ -10541,7 +10535,6 @@ alypw.com
 alyzq.com
 alzls.com
 am-sino.com
-am.com
 am1116.com
 am774.com
 am810.net
@@ -11026,7 +11019,6 @@ anysafer.com
 anyscdn.com
 anysql.net
 anytesting.com
-anythinktech.com
 anytocopy.com
 anyun100.com
 anyunjianzhan.com
@@ -14529,7 +14521,6 @@ bingganqy.com
 binggo.com
 binghelengmei.com
 bingimg.xyz
-bingj.com
 bingjo.com
 binglai.net
 binglanggu.com
@@ -15456,7 +15447,6 @@ bling.link
 blingabc.com
 blinghour.com
 blingoffice.com
-blipsandchitz.me
 blissmall.net
 blizzardcn.com
 blju.com
@@ -18190,11 +18180,9 @@ cdndo.com
 cdndoctor.com
 cdnet110.com
 cdnetdns.net
-cdnetworks.com
 cdnetworks.net
 cdnexus.com
 cdnf.cc
-cdngc.net
 cdngot.com
 cdngslb.com
 cdngtm.com
@@ -23007,7 +22995,6 @@ co-mens.com
 co-plant.com
 co-sail.com
 co-trust.com
-co.nl
 co188.com
 co1in.me
 co2coin.org
@@ -23219,7 +23206,6 @@ columbia-kaiyuan.com
 columbia-wuxi.com
 com-hs-hkdy.com
 com.fi
-com.la
 com.tv
 com4loves.com
 comac.cc
@@ -24277,7 +24263,6 @@ cr20g.com
 cr6868.com
 cr8gc.com
 crabchina.com
-craft.moe
 craftcontact.com
 craftria.com
 craim.net
@@ -26719,7 +26704,6 @@ delixi.com
 delixidrive.com
 deliyun.com
 dell-alw.com
-dell-brand.com
 dell027.com
 dellecs.com
 dellemc-solution.com
@@ -27743,7 +27727,6 @@ djigoapi.djiservice.org
 djiits.com
 djiops.com
 djiservice.org
-djivideos.com
 djjgj.com
 djjlgs.com
 djjw.com
@@ -30201,7 +30184,6 @@ edty.com
 edu-cj.com
 edu-edu.com
 edu-nw.com
-edu.kg
 edu03.com
 edu1488.com
 edu24o1.com
@@ -30586,8 +30568,6 @@ elephantrobotics.com
 eleui.net
 elevator-expo.com
 elex-tech.net
-elex.com
-elexapp.com
 elexcon.com
 elextec.com
 elfartworld.com
@@ -30980,7 +30960,6 @@ eprcw.com
 eprezi.com
 eps-tigermed.com
 epsea.com
-epsonconnect.com
 epstsoft.com
 eptchina.com
 eptsz.com
@@ -32539,7 +32518,6 @@ feling.net
 felink.com
 felix-fang.life
 felix021.com
-felixc.at
 felizpg.com
 felmvip.com
 felo-ev.com
@@ -33263,7 +33241,6 @@ floatcamellia.com
 floatingislandapps.com
 flockypet.com
 flomoapp.com
-floonet.goog
 floorb2b.com
 flora009.work
 florentiavillage.com
@@ -37170,7 +37147,6 @@ gouwuke.com
 gouwuyu.com
 gouyoukeji.com
 gov-static.tech
-gov.la
 govagroup.com
 govfz.com
 govisionox.net
@@ -45183,11 +45159,9 @@ htaocloud.com
 htback.com
 htbmsc.com
 htc-media.com
-htc.com
 htcases.com
 htcis.net
 htcrrc.com
-htcvive.com
 htcxfund.com
 htd2000.com
 htdata.com
@@ -48691,7 +48665,6 @@ images-cn.ssl-images-amazon.com
 images.apple.com.edgekey.net.globalredir.akadns.net
 images3.tripcdn.com
 imagestoryai.com
-imagetasks.com
 imageter.com
 imagetotxt.com
 imagiclouds.com
@@ -49782,11 +49755,9 @@ issks.com
 ist-zl.com
 istarshine.com
 istartsurf.com
-istatmenus.app
 istcw.com
 istoreos.com
 istpei.com
-istreamsche.com
 istrongcloud.com
 istrongcloud.net
 isuanyun.com
@@ -56498,7 +56469,6 @@ ksmingl.com
 ksmjmj.com
 ksmmed.com
 ksmobile.com
-ksmobile.net
 ksmq5a9kxzmr.com
 ksndsa.com
 ksnows.com
@@ -63591,7 +63561,6 @@ minstrans.com
 mintaibank.com
 mintake.com
 mintaylor.com
-mintel.com
 mintimate.cc
 mintmuse.com
 mintrust.com
@@ -68034,7 +68003,6 @@ nyshipyard.com
 nyshszh.com
 nyshui.com
 nysswq.com
-nyu.edu
 nywz.net
 nyxcuy.com
 nyxg.vip
@@ -69518,7 +69486,6 @@ paperbert.com
 paperbus.com
 paperbye.com
 paperccb.com
-paperclipclub.net
 paperclipglobal.com
 papercool.com
 paperdb.com
@@ -74297,7 +74264,6 @@ raywit.com
 razerid-assets-staging.razerzone.com
 razerid-assets.razerzone.com
 razersynapse.com
-razerzone.com
 razrlele.com
 raztb.com
 rb-parking.com
@@ -77907,7 +77873,6 @@ shala99.com
 shalashike.com
 shalfoil.com
 shall-buy.com
-shallow.ink
 shallserve.cc
 shamiao.com
 shamzhe.com
@@ -82320,7 +82285,6 @@ stpos.net
 stql.com
 str-mo.com
 strategy-sight.com
-strava.com
 stray-soul.com
 streamax.com
 streamaxtech.com
@@ -84793,7 +84757,6 @@ taoad.com
 taoart.com
 taoban.com
 taobao-img.com
-taobao.co
 taobao.com
 taobao.global
 taobao.net
@@ -88013,8 +87976,6 @@ ttbbss.com
 ttbyte.com
 ttbyte.net
 ttcad.com
-ttdns1.com
-ttdns2.com
 ttdnsa.com
 ttdown.com
 ttdsw.com
@@ -90465,7 +90426,6 @@ vivaiaschweiz.com
 vivantecorp.com
 vivaylien.com
 vivcms.com
-vive.com
 vivebest.com
 vividict.com
 vivijk.com
