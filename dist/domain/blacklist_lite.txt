@@ -1044,6 +1044,7 @@ ads-pixiv.net
 ads-twitter.com
 ads.yandex
 adsadvisor.io
+adsbygoogle.com
 adsense.com
 adsensecustomsearchads.com
 adsenseformobileapps.com
@@ -4301,6 +4302,7 @@ blurams.app
 blurams.com
 blylq.buzz
 blz-contentstack.com
+blzstatic.com
 bm-bank.ru
 bmdru.com
 bmfinn.com
@@ -19316,6 +19318,7 @@ nudekenya.com
 nudelive.com
 nudematurewomenpics.com
 nudemilfporn.com
+nudeov.com
 nudes7.com
 nudespree.com
 nudeteen.org
@@ -21460,6 +21463,7 @@ prostoporno.net
 prostores.com
 prostudiobeatscybersale.com
 prothots.com
+protobuf.dev
 proton.me
 protondb.com
 protonmail.ch
@@ -22872,6 +22876,7 @@ screenwisetrends.com
 screenwisetrendspanel.com
 screw-my-wife.com
 scribd.com
+scriptcat.org
 scripts-for-ucoz.ru
 scriptspot.com
 scrolller.com
@@ -25696,6 +25701,7 @@ tmblr.co
 tmdb.org
 tmdfish.com
 tmei-taoyuan.com
+tmgm.com
 tmi.me
 tmiaf.ru
 tmimgcdn.com
@@ -27454,6 +27460,7 @@ vmwservices.com
 vmwxw.com
 vn.hao123.com
 vnanchoi.ca
+vneshtbank.ru
 vnet.link
 vnware.net
 vo.live
@@ -27791,6 +27798,7 @@ vtb.com
 vtb.ru
 vtbbo.ru
 vtbglobalperspectives.com
+vtmarkets.com
 vtrahe.page
 vtsociety.org
 vtunnel.com
